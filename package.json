@@ -4,6 +4,6 @@
   "private": true,
   "description": "A lightweight board for organizing NLP research briefs.",
   "scripts": {
-    "start": "node server.js"
+    "start": "bun server.js"
   }
 }
