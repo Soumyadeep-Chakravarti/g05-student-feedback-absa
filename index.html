@@ -1,0 +1,59 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>G05 · Research Brief Board</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Briefly home"><span class="brand-mark">B</span><span>briefly<span class="brand-dot">.</span></span></a>
+      <div class="top-actions"><span class="saved"><i></i> Saved in this browser</span><button class="button button-dark" id="new-brief">＋ New brief</button></div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> G05 · NLP RESEARCH PLAN</div>
+      <h1>From student feedback to <em>useful insight.</em></h1>
+      <p>Plan the study, track its evidence, and keep the fairness boundary clear.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Brief filters">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search questions, metrics, figures…" aria-label="Search briefs"></label>
+      <label class="select-wrap"><span class="sr-only">Filter by group</span><select id="group-filter"><option value="all">All groups</option></select><span class="chevron">⌄</span></label>
+      <div class="view-toggle" aria-label="View"><button class="active" aria-label="Table view">▤</button><button aria-label="Card view" id="card-view">▦</button></div>
+    </section>
+
+    <section class="board" aria-label="Research briefs">
+      <div class="board-head"><div><h2>Research brief</h2><span id="brief-count">0 briefs</span></div><div class="board-note"><span class="pulse"></span> Scope, evidence, fairness</div></div>
+      <div class="table-scroll"><table><thead><tr>
+        <th>GROUP</th><th>TOPIC</th><th>RESEARCH QUESTION / NOVELTY HYPOTHESIS</th><th>EVALUATION METRICS</th><th>MANDATORY RESULT TABLES</th><th>MANDATORY FIGURES</th><th>TOPIC-SPECIFIC TABLES</th><th>TOPIC-SPECIFIC FIGURES</th><th>SPLIT / FAIRNESS RULES</th><th></th>
+      </tr></thead><tbody id="brief-rows"></tbody></table></div>
+      <div class="empty" id="empty-state" hidden><span class="empty-icon">✳</span><h3>No briefs found</h3><p>Try a different search, or start a new research brief.</p><button class="button button-dark" id="empty-new">＋ Create a brief</button></div>
+      <div class="board-foot"><span>Showing <b id="showing-count">0</b> of <b id="total-count">0</b> briefs</span><span>Changes save automatically</span></div>
+    </section>
+    <footer><span>Made for curious minds <span class="heart">♥</span></span><span>RESEARCH, WITH INTENTION</span></footer>
+  </main>
+
+  <dialog id="brief-dialog">
+    <form id="brief-form" method="dialog">
+      <div class="dialog-head"><div><span class="eyebrow">SHAPE THE STUDY</span><h2>New research brief</h2></div><button type="button" class="close" id="close-dialog" aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label>Group<input name="group" placeholder="e.g. G05" required></label>
+        <label>Topic<input name="topic" placeholder="Research topic" required></label>
+        <label>Research question / novelty hypothesis<textarea name="research" placeholder="What is the research question or hypothesis?"></textarea></label>
+        <label>Evaluation metrics<textarea name="metrics" placeholder="Primary metrics and evaluation criteria"></textarea></label>
+        <label>Mandatory result tables<textarea name="mandatoryTables" placeholder="Tables required in the results"></textarea></label>
+        <label>Mandatory figures<textarea name="mandatoryFigures" placeholder="Figures required in the results"></textarea></label>
+        <label>Topic-specific tables<textarea name="topicTables" placeholder="Tables specific to this topic"></textarea></label>
+        <label>Topic-specific figures<textarea name="topicFigures" placeholder="Figures specific to this topic"></textarea></label>
+        <label class="wide">Split / fairness rules<textarea name="fairness" placeholder="Rules for data splits, claims, consent, and fairness"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-light" id="cancel-dialog">Cancel</button><button class="button button-dark" type="submit">Save brief <span>→</span></button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,9 @@
+﻿{
+  "name": "research-brief-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight board for organizing NLP research briefs.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
